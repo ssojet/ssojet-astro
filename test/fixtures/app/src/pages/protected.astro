@@ -1,0 +1,10 @@
+---
+import { requireUser } from '@ssojet/astro'
+import Layout from '../layouts/Layout.astro'
+
+const user = requireUser(Astro)
+---
+
+<Layout title="Protected">
+  <p id="email">{user.email}</p>
+</Layout>

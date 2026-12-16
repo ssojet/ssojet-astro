@@ -1,0 +1,11 @@
+---
+import { SignInButton } from '@ssojet/astro/components'
+import Layout from '../layouts/Layout.astro'
+
+export const prerender = true
+---
+
+<Layout title="Static">
+  <p id="status">{Astro.locals.user === null ? 'prerendered' : 'unexpected'}</p>
+  <SignInButton returnTo="/protected">Log in</SignInButton>
+</Layout>

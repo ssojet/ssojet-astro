@@ -1,0 +1,17 @@
+---
+import { SignInButton, SignOutButton } from '@ssojet/astro/components'
+import Layout from '../layouts/Layout.astro'
+
+const { user } = Astro.locals
+---
+
+<Layout title="Home">
+  <p id="status">{user ? `in:${user.email}` : 'out'}</p>
+  {
+    user ? (
+      <SignOutButton class="sign-out" returnTo="/bye">Leave</SignOutButton>
+    ) : (
+      <SignInButton class="sign-in" returnTo="/protected" loginHint="ada@example.com" />
+    )
+  }
+</Layout>
