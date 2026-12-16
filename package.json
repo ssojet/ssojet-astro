@@ -1,0 +1,97 @@
+{
+  "name": "@ssojet/astro",
+  "version": "0.0.0",
+  "description": "SSOJet login for Astro 5, 6 and 7: an integration that adds the /auth/* routes and Astro.locals.user, requireUser(), and form-based sign-in and sign-out components. Built on @ssojet/server-js.",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "astro-component",
+    "withastro",
+    "sso",
+    "saml",
+    "oidc",
+    "openid-connect",
+    "authentication",
+    "enterprise-sso",
+    "ssojet"
+  ],
+  "homepage": "https://github.com/ssojet/ssojet-astro#readme",
+  "bugs": {
+    "url": "https://github.com/ssojet/ssojet-astro/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ssojet/ssojet-astro.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "SSOJet",
+    "url": "https://ssojet.com"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./middleware": {
+      "types": "./dist/middleware.d.ts",
+      "default": "./dist/middleware.js"
+    },
+    "./routes/auth": {
+      "types": "./dist/routes/auth.d.ts",
+      "default": "./dist/routes/auth.js"
+    },
+    "./components": "./components/index.ts",
+    "./components/*.astro": "./components/*.astro",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "components",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit && pnpm build && node scripts/link-fixture.mjs && astro check --root test/fixtures/app",
+    "check:edge": "node scripts/check-edge-purity.mjs",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "biome check .",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./components"
+  },
+  "peerDependencies": {
+    "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "dependencies": {
+    "@ssojet/server-js": "^0.3.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/node": "^11.2.1",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "astro": "^7.5.2",
+    "jose": "^6.3.1",
+    "publint": "0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
