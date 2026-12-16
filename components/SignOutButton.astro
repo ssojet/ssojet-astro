@@ -1,0 +1,27 @@
+---
+/**
+ * A sign-out form: a POST to `/auth/logout` carrying the session's CSRF
+ * token. Plain HTML, so it works without JavaScript. Use it on on-demand
+ * pages (a prerendered page has no session, hence no token). Other props go
+ * on the button; the slot is its label (default "Sign out").
+ */
+import type { HTMLAttributes } from 'astro/types'
+import { CSRF_FIELD, clientReturnTo, LOGOUT_PATH, type SSOJetLocals } from '../dist/index.js'
+
+export interface Props extends Omit<HTMLAttributes<'button'>, 'type' | 'form'> {
+  /** Path to land on after logout. Default `/`. */
+  returnTo?: string
+  /** Default: the token of the current session, from `Astro.locals.ssojet`. */
+  csrfToken?: string | null
+}
+
+const { returnTo, csrfToken, ...rest } = Astro.props
+const locals = Astro.locals as { ssojet?: SSOJetLocals }
+const token = csrfToken ?? locals.ssojet?.csrfToken ?? ''
+---
+
+<form method="post" action={LOGOUT_PATH} data-ssojet="sign-out">
+  <input type="hidden" name={CSRF_FIELD} value={token} />
+  <input type="hidden" name="returnTo" value={clientReturnTo(returnTo)} />
+  <button {...rest} type="submit"><slot>Sign out</slot></button>
+</form>

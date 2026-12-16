@@ -1,0 +1,27 @@
+---
+/**
+ * A sign-in form: a GET to `/auth/login`, which redirects to SSOJet. Plain
+ * HTML, so it works without JavaScript. Other props go on the button; the
+ * slot is its label (default "Sign in").
+ */
+import type { HTMLAttributes } from 'astro/types'
+import { LOGIN_PATH, type LoginOptions, loginParams } from '../dist/index.js'
+
+export interface Props extends LoginOptions, Omit<HTMLAttributes<'button'>, 'type' | 'form'> {}
+
+const { returnTo, connectionId, loginHint, params, ...rest } = Astro.props
+const fields = loginParams(
+  {
+    ...(returnTo === undefined ? {} : { returnTo }),
+    ...(connectionId === undefined ? {} : { connectionId }),
+    ...(loginHint === undefined ? {} : { loginHint }),
+    ...(params === undefined ? {} : { params }),
+  },
+  `${Astro.url.pathname}${Astro.url.search}`,
+)
+---
+
+<form method="get" action={LOGIN_PATH} data-ssojet="sign-in">
+  {fields.map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+  <button {...rest} type="submit"><slot>Sign in</slot></button>
+</form>
