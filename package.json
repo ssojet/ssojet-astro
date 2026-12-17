@@ -1,6 +1,6 @@
 {
   "name": "@ssojet/astro",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "SSOJet login for Astro 5, 6 and 7: an integration that adds the /auth/* routes and Astro.locals.user, requireUser(), and form-based sign-in and sign-out components. Built on @ssojet/server-js.",
   "keywords": [
     "astro",
