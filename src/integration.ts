@@ -40,7 +40,6 @@ export function publicOptions(options: SSOJetIntegrationOptions): SSOJetIntegrat
   copy('issuer')
   copy('scope')
   copy('authorizationParams')
-  copy('forwardLoginParams')
   copy('clockToleranceSec')
   copy('sessionTtlSec')
   return out

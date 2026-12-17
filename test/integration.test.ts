@@ -52,7 +52,7 @@ describe('ssojet()', () => {
   })
 
   it('bundles the runtime through Vite and serves only public options to it', () => {
-    const { calls } = setup({ domain: 'acme.auth.ssojet.com', forwardLoginParams: ['login_hint'] })
+    const { calls } = setup({ domain: 'acme.auth.ssojet.com', scope: 'openid' })
     const vite = calls.updates[0]!.vite
     expect(vite.ssr).toEqual({ noExternal: ['@ssojet/astro'] })
     const plugin = vite.plugins[0]!
@@ -60,7 +60,7 @@ describe('ssojet()', () => {
     expect(id).toBe('\0virtual:@ssojet/astro/options')
     expect(plugin.resolveId('other')).toBeUndefined()
     expect(plugin.load(id)).toBe(
-      'export default {"domain":"acme.auth.ssojet.com","forwardLoginParams":["login_hint"]}\n',
+      'export default {"domain":"acme.auth.ssojet.com","scope":"openid"}\n',
     )
     expect(plugin.load('other')).toBeUndefined()
   })
@@ -97,7 +97,6 @@ describe('publicOptions', () => {
       issuer: 'https://i/',
       scope: 'openid',
       authorizationParams: { a: '1' },
-      forwardLoginParams: ['login_hint'],
       clockToleranceSec: 5,
       sessionTtlSec: 60,
     }

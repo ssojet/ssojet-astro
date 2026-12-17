@@ -10,5 +10,5 @@ export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'middleware' }),
   security: { allowedDomains: [{ hostname: 'myapp.test', protocol: 'https' }] },
-  integrations: [ssojet({ forwardLoginParams: ['login_hint'] })],
+  integrations: [ssojet()],
 })

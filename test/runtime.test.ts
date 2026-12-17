@@ -242,11 +242,11 @@ describe('createOnRequest', () => {
 
 describe('createAuthRoute', () => {
   it('serves the auth routes with options from the integration', async () => {
-    const withHint = createAuthRoute({ forwardLoginParams: ['login_hint'] }, getEnv)
-    const res = await withHint(ctx('/auth/login?login_hint=a%40b.c'))
-    expect(new URL(res.headers.get('location') as string).searchParams.get('login_hint')).toBe(
-      'a@b.c',
-    )
+    const withScope = createAuthRoute({ scope: 'openid email' }, getEnv)
+    const res = await withScope(ctx('/auth/login?login_hint=a%40b.c'))
+    const q = new URL(res.headers.get('location') as string).searchParams
+    expect(q.get('scope')).toBe('openid email')
+    expect(q.get('login_hint')).toBe('a@b.c')
     expect((await route(ctx('/auth/session'))).status).toBe(200)
   })
 })
